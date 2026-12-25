@@ -1,4 +1,6 @@
-# First version
+# Version 0.1.1
+The same app as version 0.1.0, published again so that Zenodo records it and gives it a DOI.
+
 Essentials-Sentinel is an unofficial, plain-language self-check for small UK organisations that are preparing for Cyber Essentials.
 - What you have: tick computers, phones, home workers, cloud services and so on. This decides which statements apply.
 - Self-check: up to 24 statements under the five controls, plus two recommended statements about backups.
