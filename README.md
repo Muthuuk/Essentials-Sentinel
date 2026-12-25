@@ -1,5 +1,9 @@
 # Essentials-Sentinel
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25626257.svg)](https://doi.org/10.5281/zenodo.25626257)
+
+**Live app:** https://essentials-sentinel.onrender.com
+
 **Check the Cyber Essentials basics in plain words before you apply.**
 
 Cyber Essentials is the UK government-backed certificate for basic cyber security. Essentials-Sentinel is a free self-check for small organisations: tick what you have, answer plain statements under the five controls, and get a result and an action plan.

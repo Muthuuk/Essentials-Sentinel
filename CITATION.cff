@@ -4,6 +4,7 @@ title: "Essentials-Sentinel: a plain-language Cyber Essentials self-check for sm
 version: 0.2.0
 date-released: 2026-12-25
 license: MIT
+doi: 10.5281/zenodo.25626257
 repository-code: "https://github.com/Muthuuk/Essentials-Sentinel"
 authors:
   - family-names: Ramachandran
