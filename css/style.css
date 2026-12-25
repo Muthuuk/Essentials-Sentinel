@@ -212,6 +212,8 @@ fieldset.q.gap { border-left: 5px solid var(--warn); } fieldset.q.done { border-
 .pill.fail { background: #7B241C; }
 .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 14px; margin: 10px 0; align-items: end; }
 .tool-grid label { display: block; font-weight: 600; font-size: .92rem; }
+.tool-grid select { width: 100%; margin-top: 4px; }
+.pill.grey { background: #5D6D7E; }
 .tool-grid input[type=date], .tool-grid input[type=number] { width: 100%; margin-top: 4px; font: inherit; padding: 9px 10px; border: 1px solid #B8C2CC; border-radius: 8px; box-sizing: border-box; }
 ol.steps { padding-left: 22px; } ol.steps li { margin: 8px 0; }
 @media print { .top-actions, .tiles, .trace, .tour-video, .banner, .foot, .consent { display: none !important; } }

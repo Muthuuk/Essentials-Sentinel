@@ -8,6 +8,7 @@
  *   CONTROLS   the five technical controls
  *   CHECKS     the statements, each with why it matters and how to fix it
  *   BACKUPS    two recommended statements that are not part of the certificate
+ *   FRAMEWORKS, MAP, BEYOND   how the five controls line up with other frameworks, and what those add
  *   EXAMPLE    a made-up small firm for trying the app
  */
 (function (global) {
@@ -101,6 +102,35 @@
     { id: "b2", text: "External backup drives are unplugged when they are not making a backup.", fix: "Unplug backup drives after each backup, so that an attack cannot reach them." },
   ];
 
+  /* ---------- other frameworks ---------- */
+  /* An indicative guide written for this app. It is not an official crosswalk from any of the bodies named. */
+  K.FRAMEWORKS = {
+    steps: { label: "NCSC 10 Steps to Cyber Security", where: "UK", note: "Guidance for medium and large organisations." },
+    caf: { label: "NCSC Cyber Assessment Framework v4.0", where: "UK", note: "Used for essential services, government and the NHS." },
+    nist: { label: "NIST Cybersecurity Framework 2.0", where: "US", note: "Six functions: Govern, Identify, Protect, Detect, Respond, Recover." },
+    cis: { label: "CIS Critical Security Controls v8.1", where: "Global", note: "Eighteen prioritised groups of safeguards." },
+    iso: { label: "ISO/IEC 27001:2022, Annex A", where: "Global", note: "The international standard for managing information security." },
+    e8: { label: "Essential Eight", where: "Australia", note: "Eight strategies from the Australian Signals Directorate." },
+    nis2: { label: "NIS2 Directive, Article 21(2)", where: "EU", note: "Law for essential and important organisations in the EU." },
+  };
+  K.MAP = {
+    firewalls: { steps: "Architecture and configuration", caf: "B4 System security", nist: "PR.IR Technology infrastructure resilience", cis: "4 Secure configuration; 12 Network infrastructure management", iso: "8.20 Networks security; 8.22 Segregation of networks", e8: "No direct match", nis2: "(g) Basic cyber hygiene" },
+    config: { steps: "Architecture and configuration", caf: "B4.b Secure configuration", nist: "PR.PS Platform security", cis: "4 Secure configuration of assets and software", iso: "8.9 Configuration management", e8: "User application hardening; Restrict Office macros", nis2: "(g) Basic cyber hygiene" },
+    updates: { steps: "Vulnerability management", caf: "B4.d Vulnerability management", nist: "PR.PS Platform security; ID.RA Risk assessment", cis: "7 Continuous vulnerability management; 2 Inventory of software", iso: "8.8 Management of technical vulnerabilities", e8: "Patch applications; Patch operating systems", nis2: "(e) Vulnerability handling" },
+    access: { steps: "Identity and access management", caf: "B2 Identity and access control", nist: "PR.AA Identity management, authentication and access control", cis: "5 Account management; 6 Access control management", iso: "5.15 to 5.18 Access and identity; 8.2 Privileged access; 8.5 Secure authentication", e8: "Multi-factor authentication; Restrict administrative privileges", nis2: "(i) Access control; (j) Multi-factor authentication" },
+    malware: { steps: "Architecture and configuration", caf: "B4 System security", nist: "PR.PS Platform security; DE.CM Continuous monitoring", cis: "10 Malware defences", iso: "8.7 Protection against malware", e8: "Application control", nis2: "(g) Basic cyber hygiene" },
+    backups: { steps: "Data security", caf: "B5 Resilient networks and systems", nist: "PR.DS Data security (PR.DS-11 backups)", cis: "11 Data recovery", iso: "8.13 Information backup", e8: "Regular backups", nis2: "(c) Backup management" },
+  };
+  // What the wider frameworks ask for that Cyber Essentials does not, set out by the six functions of the NIST framework.
+  K.BEYOND = [
+    { fn: "Govern", covered: "Not covered", colour: "grey", text: "A named owner for cyber risk, a policy, and checks on suppliers." },
+    { fn: "Identify", covered: "Partly", colour: "amber", text: "Cyber Essentials asks you to define your scope. The wider frameworks also ask for a full list of devices, software and data, and a risk assessment." },
+    { fn: "Protect", covered: "Mostly", colour: "green", text: "This is where the five controls sit. The wider frameworks add staff training, encryption and backups." },
+    { fn: "Detect", covered: "Not covered", colour: "grey", text: "Keeping logs and watching for signs of an attack." },
+    { fn: "Respond", covered: "Not covered", colour: "grey", text: "A written plan for what to do in an incident, and practising it." },
+    { fn: "Recover", covered: "Not covered", colour: "grey", text: "Tested backups and a plan to get services running again." },
+  ];
+
   K.ANSWERS = { yes: "Yes", no: "No", unsure: "Not sure" };
 
   // A made-up ten-person firm with a few typical gaps, one of them an automatic fail.
@@ -113,6 +143,12 @@
     ["National Cyber Security Centre: Cyber Essentials: Requirements for IT Infrastructure v3.3 (April 2026)", "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", "The five controls, the numbers and the scope rules"],
     ["IASME: Important update: changes to Cyber Essentials for April 2026", "https://iasme.co.uk/articles/important-update-changes-to-cyber-essentials-for-april-2026/", "Which gaps fail the whole assessment"],
     ["National Cyber Security Centre: Cyber Essentials", "https://www.ncsc.gov.uk/cyberessentials/overview", "About the scheme and how to apply"],
+    ["National Cyber Security Centre: Cyber Assessment Framework v4.0, and 10 Steps to Cyber Security", "https://www.ncsc.gov.uk/collection/cyber-assessment-framework", "Other frameworks: UK"],
+    ["National Institute of Standards and Technology: Cybersecurity Framework 2.0", "https://www.nist.gov/cyberframework", "Other frameworks: US"],
+    ["Center for Internet Security: CIS Critical Security Controls v8.1", "https://www.cisecurity.org/controls", "Other frameworks: global"],
+    ["ISO/IEC 27001:2022 Information security management systems", "https://www.iso.org/standard/27001", "Other frameworks: global"],
+    ["Australian Signals Directorate: Essential Eight", "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight", "Other frameworks: Australia"],
+    ["Directive (EU) 2022/2555 (NIS2), Article 21", "https://eur-lex.europa.eu/eli/dir/2022/2555/oj", "Other frameworks: EU"],
   ];
 
   if (typeof module !== "undefined" && module.exports) module.exports = K;

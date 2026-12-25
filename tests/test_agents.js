@@ -76,6 +76,18 @@ for (let n = 0; n < 2000; n++) {
 const ex = A.assess(K.EXAMPLE.scope, K.EXAMPLE.answers);
 assert.ok(ex.level === "red" && ex.base === "amber" && ex.yes === 17 && ex.total === 24 && ex.plan[0].id === "a3" && ex.backups.length === 1);
 
+// Other frameworks: every control and backups has an entry for every framework, and the six NIST jobs are all listed.
+const FW = Object.keys(K.FRAMEWORKS);
+assert.deepStrictEqual(FW, ["steps", "caf", "nist", "cis", "iso", "e8", "nis2"]);
+Object.keys(K.CONTROLS).concat("backups").forEach((c) => FW.forEach((f) => assert.ok(typeof K.MAP[c][f] === "string" && K.MAP[c][f].length > 5, c + " " + f)));
+assert.deepStrictEqual(K.BEYOND.map((b) => b.fn), ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"]);
+assert.ok(/^PR\.AA/.test(K.MAP.access.nist) && /^PR\.PS/.test(K.MAP.config.nist) && /PR\.DS-11/.test(K.MAP.backups.nist) && /^8\.7/.test(K.MAP.malware.iso) && /^8\.8/.test(K.MAP.updates.iso) && /^10 /.test(K.MAP.malware.cis));
+const fwNone = A.frameworkAgent(null), fwEx = A.frameworkAgent(ex), fwGood = A.frameworkAgent(A.assess(ALL, Object.assign(every("yes"), { b1: "yes", b2: "yes" })));
+assert.ok(fwNone.length === 6 && fwNone.slice(0, 5).every((x) => x.status === "none") && fwNone[5].status === "gaps");
+assert.ok(fwEx.find((x) => x.id === "updates").status === "full" && fwEx.find((x) => x.id === "access").status === "gaps" && fwEx.find((x) => x.id === "access").yes === 3 && fwEx[5].yes === 1);
+assert.ok(fwGood.every((x) => x.status === "full"));
+assert.strictEqual(A.frameworkAgent(A.assess({ mobiles: true }, {})).find((x) => x.id === "firewalls").status, "none", "no firewall statements apply without computers or a router");
+
 // Deadline agent: 14 days, across month and year ends and a leap day.
 const d = (a, b) => A.deadlineAgent(a, b);
 assert.strictEqual(d("2026-12-15", "2026-12-25").due, "2026-12-29");
@@ -96,6 +108,7 @@ assert.ok(A.passwordAgent({ length: "12" }).ok && !A.passwordAgent({ length: 8, 
 Object.values(A.LEVELS).forEach((l) => assert.ok(!/\b(pass|passed|certified|compliant|safe|secure)\b/i.test(l.label), l.label));
 assert.ok(/not a certificate/.test(A.LEVELS.green.says));
 const app = fs.readFileSync(path.join(__dirname, "../js/app.js"), "utf8");
+assert.ok(/not an official mapping/.test(app) && /does not mean you meet the other framework/.test(app));
 assert.ok(/not connected to the National Cyber Security Centre or IASME/.test(app) && /Only a Certification Body can assess you/.test(app));
 assert.ok(!/type="password"/.test(app), "the app never asks for a password");
 

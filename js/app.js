@@ -1,5 +1,6 @@
 /* app.js - the screens of Essentials-Sentinel.
- *   1 What you have   2 Self-check   3 Result   4 Action plan   5 Quick tools   6 Give feedback   7 About and sources
+ *   1 What you have   2 Self-check   3 Result   4 Action plan   5 Other frameworks   6 Quick tools
+ *   7 Give feedback   8 About and sources
  * All judging happens in agents.js. This file only draws screens and collects answers.
  */
 (function () {
@@ -109,14 +110,42 @@
       h("ol", { class: "steps" }, h("li", {}, "Read the official requirements document, which is free on the National Cyber Security Centre's website."),
         h("li", {}, "Choose a Certification Body from the official list and complete the verified self-assessment."), h("li", {}, "A director or equivalent signs a declaration that the answers are true and that the requirements will be kept up all year.")),
       h("p", { class: "hint" }, "\"First\" means the gap fails the whole assessment. Give each line an owner and a date."),
-      h("div", { class: "row" }, h("button", { class: "btn3d", type: "button", "data-count": "report-plan", onclick: () => Core.exportReport() }, "Download report"),
+      h("div", { class: "row" }, h("button", { class: "btn3d gold", type: "button", "data-count": "next-frameworks", onclick: () => go("frameworks") }, "See other frameworks"),
+        h("button", { class: "btn3d", type: "button", "data-count": "report-plan", onclick: () => Core.exportReport() }, "Download report"),
         h("button", { class: "btn3d light", type: "button", "data-count": "print-plan", onclick: () => window.print() }, "Print this page")));
     p.append(card);
     if (html) Core.addReport("Action plan", html);
     Core.trace("Explain", `Planner agent: wrote an action plan with ${r.plan.length} action(s).`, "check");
   }
 
-  /* ---------- 5. Quick tools ---------- */
+  /* ---------- 5. Other frameworks ---------- */
+  function renderFrameworks(p) {
+    const r = started() ? result() : null, rows = A.frameworkAgent(r), keys = Object.keys(K.FRAMEWORKS);
+    const select = h("select", { id: "es_framework" }, ...keys.map((k) => h("option", { value: k }, `${K.FRAMEWORKS[k].label} (${K.FRAMEWORKS[k].where})`)));
+    select.value = state.framework || "nist";
+    const out = h("div", { id: "frameworkTable", "aria-live": "polite" });
+    const status = (x) => (x.status === "none" ? '<span class="hint">Not in your scope</span>' : `<span class="pill ${x.status === "full" ? "green" : "amber"}">${x.yes} of ${x.total} in place</span>`);
+    const draw = () => { const f = select.value; state.framework = f;
+      out.innerHTML = `<p class="hint">${esc(K.FRAMEWORKS[f].note)}</p><div class="scroll"><table class="data stack"><tr><th>Cyber Essentials control</th><th>Where it sits in ${esc(K.FRAMEWORKS[f].label)}</th>${r ? "<th>Your self-check</th>" : ""}</tr>${rows.map((x) =>
+        `<tr><td><b>${esc(x.label)}</b></td><td>${esc(x.map[f])}</td>${r ? `<td>${status(x)}</td>` : ""}</tr>`).join("")}</table></div>`; };
+    select.addEventListener("change", draw);
+    p.append(h("div", { class: "card" }, h("h2", {}, "How Cyber Essentials lines up with other frameworks"),
+      h("p", {}, "Cyber Essentials is the UK's starting point. Customers and regulators in other countries often ask about a different framework. The five controls appear in all of them, so the work you do here counts there too."),
+      h("div", { class: "tool-grid" }, h("label", { for: "es_framework" }, "Choose a framework", select)), out,
+      h("p", { class: "hint" }, "This is an indicative guide written for this app. It is not an official mapping from any of the bodies named, and meeting Cyber Essentials does not mean you meet the other framework."),
+      r ? null : h("p", { class: "hint" }, "Answer the self-check to see how much of each line you have in place.")));
+    draw();
+    p.append(h("div", { class: "card" }, h("h2", {}, "What the wider frameworks add"),
+      h("p", {}, "The US NIST framework sorts cyber security into six jobs. Cyber Essentials sits mainly in one of them, \"Protect\". This table shows what you would still need for the others."),
+      wrap(`<table class="data stack"><tr><th>Job</th><th>Covered by Cyber Essentials?</th><th>What the wider frameworks ask for</th></tr>${K.BEYOND.map((b) =>
+        `<tr><td><b>${esc(b.fn)}</b></td><td><span class="pill ${b.colour}">${esc(b.covered)}</span></td><td>${esc(b.text)}</td></tr>`).join("")}</table>`),
+      h("div", { class: "row" }, h("button", { class: "btn3d", type: "button", "data-count": "report-frameworks", onclick: () => Core.exportReport() }, "Download report"))));
+    const all = `<table><tr><th>Control</th>${keys.map((k) => `<th>${esc(K.FRAMEWORKS[k].label)}</th>`).join("")}</tr>${rows.map((x) => `<tr><td>${esc(x.label)}${r && x.total ? ` (${x.yes} of ${x.total})` : ""}</td>${keys.map((k) => `<td>${esc(x.map[k])}</td>`).join("")}</tr>`).join("")}</table>`;
+    Core.addReport("Other frameworks", all + "<p>Indicative guide only; not an official mapping. Meeting Cyber Essentials does not mean meeting another framework.</p>");
+    Core.trace("Explain", `Framework agent: lined up the five controls and backups with ${keys.length} other frameworks.`, "check");
+  }
+
+  /* ---------- 6. Quick tools ---------- */
   function renderTools(p) {
     const today = new Date(), iso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     const out1 = h("div", { id: "deadlineResult", "aria-live": "polite" }), date = h("input", { type: "date", id: "es_released", max: iso });
@@ -141,14 +170,14 @@
     draw1(); draw2();
   }
 
-  /* ---------- 6. Give feedback ---------- */
+  /* ---------- 7. Give feedback ---------- */
   function renderFeedback(p) {
     p.append(h("div", { class: "card" }, h("h2", {}, "Help to improve Essentials-Sentinel"),
       h("p", {}, "The short form opens in a new tab. It is anonymous unless you choose to leave an email address. Please do not describe your organisation's weaknesses in the form."),
       h("div", { class: "row" }, h("a", { class: "btn3d gold", href: CFG.msFormsUrl, target: "_blank", rel: "noopener", "data-count": "feedback-form" }, "Open the feedback form"))));
   }
 
-  /* ---------- 7. About ---------- */
+  /* ---------- 8. About ---------- */
   function renderAbout(p) {
     p.append(h("div", { class: "card" }, h("h2", {}, "About Essentials-Sentinel"),
       h("p", {}, "Essentials-Sentinel helps a small organisation see, in plain words, whether the basics asked for by Cyber Essentials are in place, and what to fix first. It was made by Prof Muthu Ramachandran to accompany his Springer books on AI for cybersecurity."),
@@ -157,7 +186,8 @@
         h("li", {}, "It is not connected to the National Cyber Security Centre or IASME."),
         h("li", {}, "It does not look at, scan or connect to any device. It works only from your answers."),
         h("li", {}, `It follows the ${K.VERSION_OF_RULES}. The requirements are updated every April, so check the official document.`),
-        h("li", {}, "The statements are a plain-language summary. The official document has more detail, and it always takes priority.")),
+        h("li", {}, "The statements are a plain-language summary. The official document has more detail, and it always takes priority."),
+        h("li", {}, "The \"Other frameworks\" screen is an indicative guide, not an official mapping. Meeting Cyber Essentials does not mean you meet NIST, ISO 27001 or any other framework.")),
       h("h3", {}, "How the result is worked out"),
       wrap(`<table class="data stack"><tr><th>Result</th><th>When it appears</th></tr>
         <tr><td><span class="pill green">No gaps found in this self-check</span></td><td>Every statement that applies was answered "Yes"</td></tr>
@@ -178,6 +208,7 @@
     { module: "check", title: "The self-check", text: "Plain statements under the five controls. Answer Yes, No or Not sure. Three are marked as an automatic fail." },
     { module: "result", title: "The result", text: "A result, the reason, and a chart of the five controls. This example has a gap in two-step sign-in.", action: () => { loadExample(); Core.open("result"); } },
     { module: "plan", title: "Action plan", text: "Every gap becomes an action, with the automatic fails first.", action: () => { loadExample(); Core.open("plan"); } },
+    { module: "frameworks", title: "Other frameworks", text: "See where each control sits in the UK, US, global, Australian and EU frameworks, and what those add.", action: () => { loadExample(); Core.open("frameworks"); } },
     { module: "tools", title: "Quick tools", text: "Work out the 14-day date for an update, and check a password rule without typing a password." },
     { module: "about", title: "Limits and sources", text: "This is an unofficial self-check. Only a Certification Body can assess you." },
   ];
@@ -186,8 +217,9 @@
     { id: "check", icon: "☑️", label: "2. Self-check", desc: "The five controls in plain words", render: renderCheck, color: "#2C5282" },
     { id: "result", icon: "🚦", label: "3. Result", desc: "Where you stand, and why", render: renderResult, color: "#A93226" },
     { id: "plan", icon: "✅", label: "4. Action plan", desc: "What to fix first", render: renderPlan, color: "#1E6B3A" },
-    { id: "tools", icon: "🧮", label: "5. Quick tools", desc: "14-day date and password rule", render: renderTools, color: "#1B6F7A" },
-    { id: "feedback", icon: "💬", label: "6. Give feedback", desc: "Help to improve the app", render: renderFeedback, color: "#8A5A00" },
-    { id: "about", icon: "ℹ️", label: "7. About and sources", desc: "Limits, rules and privacy", render: renderAbout, color: "#475569" },
+    { id: "frameworks", icon: "🌍", label: "5. Other frameworks", desc: "UK NCSC, US NIST, CIS, ISO 27001, EU", render: renderFrameworks, color: "#5B3A8C" },
+    { id: "tools", icon: "🧮", label: "6. Quick tools", desc: "14-day date and password rule", render: renderTools, color: "#1B6F7A" },
+    { id: "feedback", icon: "💬", label: "7. Give feedback", desc: "Help to improve the app", render: renderFeedback, color: "#8A5A00" },
+    { id: "about", icon: "ℹ️", label: "8. About and sources", desc: "Limits, rules and privacy", render: renderAbout, color: "#475569" },
   ] });
 })();

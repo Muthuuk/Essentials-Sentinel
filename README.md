@@ -14,9 +14,10 @@ Cyber Essentials is the UK government-backed certificate for basic cyber securit
 | 2. Self-check | Up to 24 statements under the five controls, each with why it matters, plus two about backups |
 | 3. Result | Where you stand on each control, with a chart |
 | 4. Action plan | Every gap as an action, automatic fails first |
-| 5. Quick tools | The 14-day date for a security update, and a password rule check that never asks for a password |
-| 6. Give feedback | The shared evaluation form |
-| 7. About and sources | Limits, rules and privacy |
+| 5. Other frameworks | Where each control sits in the NCSC 10 Steps and CAF (UK), NIST CSF 2.0 (US), CIS Controls, ISO/IEC 27001, Essential Eight (Australia) and NIS2 (EU), and what those add |
+| 6. Quick tools | The 14-day date for a security update, and a password rule check that never asks for a password |
+| 7. Give feedback | The shared evaluation form |
+| 8. About and sources | Limits, rules and privacy |
 
 ## How the result is worked out
 
@@ -33,6 +34,8 @@ Three fixed rules can lower a result but never raise it:
 3. "Not sure" counts as a gap, because an assessor needs a clear "Yes".
 
 The statements are a plain-language summary of the *Requirements for IT Infrastructure v3.3* (April 2026). They have not been reviewed or approved by the scheme's owners, and the official document always takes priority.
+
+The "Other frameworks" screen is an indicative guide written for this app. It is not an official mapping, and meeting Cyber Essentials does not mean meeting another framework.
 
 ## Privacy
 

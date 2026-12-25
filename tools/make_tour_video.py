@@ -26,8 +26,10 @@ SHOTS = [
     dict(step=4, head="Result", say="This made-up firm has seventeen of twenty-four in place. But two-step sign-in is missing on a cloud service, so a fixed rule gives the result, not ready yet.", do=[("click", ".tile[data-id=scope]"), ("click", "#btnExample")], top="#panel", box="#panel .result >> nth=0"),
     dict(step=4, head="Result", say="The chart shows how much is in place for each of the five controls.", top="#panel figure.chart"),
     dict(step=5, head="Action plan", say="Every gap becomes an action. Automatic fails come first, and each line says what to do, and why.", do=[("click", ".tile[data-id=plan]")], top="#panel"),
-    dict(step=6, head="Quick tools", say="Two quick tools. One works out the fourteen day date for an update. The other checks a password rule, and never asks for a password.", do=[("click", ".tile[data-id=tools]"), ("fill", "#es_released", "2026-12-15"), ("fill", "#es_length", "12")], top="#panel"),
-    dict(step=7, head="Limits", say="Remember, this is not a certificate. Only a Certification Body can assess you. When the gaps are closed, you are ready to apply.", do=[("click", ".tile[data-id=about]")], top="#panel"),
+    dict(step=6, head="Other frameworks", say="Working with customers abroad? This screen shows where each control sits in other frameworks, such as the U.S. NIST framework, I.S.O. twenty-seven thousand and one, and the E.U. rules.", do=[("click", ".tile[data-id=frameworks]")], top="#panel", box="#frameworkTable"),
+    dict(step=6, head="Other frameworks", say="It also shows what those frameworks add. Cyber Essentials is mainly about protection. The others also ask you to detect, respond, and recover.", top="#panel .card >> nth=1"),
+    dict(step=7, head="Quick tools", say="Two quick tools. One works out the fourteen day date for an update. The other checks a password rule, and never asks for a password.", do=[("click", ".tile[data-id=tools]"), ("fill", "#es_released", "2026-12-15"), ("fill", "#es_length", "12")], top="#panel"),
+    dict(step=8, head="Limits", say="Remember, this is not a certificate. Only a Certification Body can assess you. When the gaps are closed, you are ready to apply.", do=[("click", ".tile[data-id=about]")], top="#panel"),
     dict(card=("Thank you", "Try Essentials-Sentinel for your own organisation, and share your feedback"), say="Thank you for watching. Please try it for your own organisation, and share your feedback."),
 ]
 STEPS = max(s.get("step", 0) for s in SHOTS)

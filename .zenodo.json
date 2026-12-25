@@ -1,8 +1,8 @@
 {
   "title": "Essentials-Sentinel: a plain-language Cyber Essentials self-check for small organisations (research prototype)",
-  "description": "An open-source browser app that lets a small UK organisation check, in plain words, whether the basics required by the Cyber Essentials scheme are in place before applying. The user ticks what the organisation has, answers up to 24 statements under the five technical controls (firewalls, secure configuration, security update management, user access control, malware protection), and receives a result, a chart for each control and an action plan. Three fixed rules can lower a result but never raise it, including the three gaps that fail the whole assessment since April 2026. Two quick tools work out the 14-day date for a security update and check a password rule without asking for a password. Written from the Requirements for IT Infrastructure v3.3. Unofficial: not the official question set, not a certificate, and not connected to the National Cyber Security Centre or IASME. Answers stay on the user's own device.",
+  "description": "An open-source browser app that lets a small UK organisation check, in plain words, whether the basics required by the Cyber Essentials scheme are in place before applying. The user ticks what the organisation has, answers up to 24 statements under the five technical controls (firewalls, secure configuration, security update management, user access control, malware protection), and receives a result, a chart for each control and an action plan. Three fixed rules can lower a result but never raise it, including the three gaps that fail the whole assessment since April 2026. Two quick tools work out the 14-day date for a security update and check a password rule without asking for a password. An \"Other frameworks\" screen shows where each control sits in the NCSC 10 Steps and Cyber Assessment Framework, NIST Cybersecurity Framework 2.0, CIS Controls v8.1, ISO/IEC 27001:2022, the Essential Eight and the NIS2 Directive, as an indicative guide. Written from the Requirements for IT Infrastructure v3.3. Unofficial: not the official question set, not a certificate, and not connected to the National Cyber Security Centre or IASME. Answers stay on the user's own device.",
   "upload_type": "software",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "license": "MIT",
   "creators": [
     {
@@ -17,7 +17,9 @@
     "self-assessment",
     "multi-factor authentication",
     "cybersecurity",
-    "V-EGRCSPbyD"
+    "V-EGRCSPbyD",
+    "NIST Cybersecurity Framework",
+    "ISO/IEC 27001"
   ],
   "related_identifiers": [
     {

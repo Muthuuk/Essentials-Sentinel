@@ -5,6 +5,7 @@
  *   ruleGuard      three fixed rules. They can lower a result but never raise it
  *   plannerAgent   turns every gap into an action, most serious first
  *   coordinator    (assess) runs them in order
+ *   frameworkAgent shows where each control sits in other frameworks (NIST, CIS, ISO 27001 and others)
  *   deadlineAgent  the 14-day date for installing an update
  *   passwordAgent  whether a password rule meets the requirement (it never sees a password)
  *
@@ -83,6 +84,19 @@
       plan: plannerAgent(gaps), backups, skipped: sc.skipped, notes: sc.notes, noUser: sc.noUser, scope: sc.scope, trace });
   }
 
+  /* ---------- framework agent ---------- */
+  /** For each control (and backups): where it sits in the other frameworks, and how much of it is in place.
+   *  A full control here does NOT mean the other framework is met; it only shows where your work counts. */
+  function frameworkAgent(result) {
+    const rows = Object.keys(K.CONTROLS).map((id) => {
+      const c = result && result.controls ? result.controls.find((x) => x.control === id) : null;
+      return { id, label: K.CONTROLS[id].label, map: K.MAP[id], total: c ? c.total : 0, yes: c ? c.yes : 0, status: !c || !c.total ? "none" : c.gaps === 0 ? "full" : "gaps" };
+    });
+    const missing = result && result.backups ? result.backups.length : K.BACKUPS.length;
+    rows.push({ id: "backups", label: "Backups (recommended)", map: K.MAP.backups, total: K.BACKUPS.length, yes: K.BACKUPS.length - missing, status: missing ? "gaps" : "full" });
+    return rows;
+  }
+
   /* ---------- deadline agent ---------- */
   /** released and today are "YYYY-MM-DD". Returns the last day for installing a high-risk update, and the days left. */
   function deadlineAgent(released, today) {
@@ -106,7 +120,7 @@
     return { ok, colour: ok ? "green" : "red", label: ok ? "Meets the requirement" : "Does not meet the requirement", says, length, mfa, denyList: deny };
   }
 
-  const A = { LEVELS, RULES, RANK, scopeAgent, controlAgent, ruleGuard, plannerAgent, assess, deadlineAgent, passwordAgent };
+  const A = { LEVELS, RULES, RANK, scopeAgent, controlAgent, ruleGuard, plannerAgent, assess, frameworkAgent, deadlineAgent, passwordAgent };
   if (typeof module !== "undefined" && module.exports) module.exports = A;
   global.ESAgents = A;
 })(typeof window !== "undefined" ? window : globalThis);

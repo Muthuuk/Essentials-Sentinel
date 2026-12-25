@@ -15,7 +15,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{server.server_port}/"
-TILES = ["scope", "check", "result", "plan", "tools", "feedback", "about"]
+TILES = ["scope", "check", "result", "plan", "frameworks", "tools", "feedback", "about"]
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
@@ -90,11 +90,21 @@ with sync_playwright() as pw:
         assert "Certification Body" in panel() and "Recommended: backups" in panel()
         shot("plan")
 
+        # 3b. Other frameworks: the table follows the chosen framework and shows the user's own position.
+        page.click('.tile[data-id="frameworks"]')
+        table = lambda: page.locator("#frameworkTable").inner_text()
+        assert "PR.AA" in table() and "5 of 6 in place" in table() and page.locator("#frameworkTable tr").count() == 7
+        for key, words in {"cis": "10 Malware defences", "iso": "8.8 Management of technical vulnerabilities", "e8": "Patch operating systems", "caf": "B4.d Vulnerability management", "steps": "Identity and access management", "nis2": "Multi-factor authentication"}.items():
+            page.select_option("#es_framework", key)
+            assert words in table(), key
+        assert "not an official mapping" in panel() and all(w in panel() for w in ["Govern", "Detect", "Respond", "Recover"])
+        shot("frameworks")
+
         # 4. The report downloads with the result and the plan.
         with page.expect_download() as d:
             page.click("#btnReport")
         report = pathlib.Path(d.value.path()).read_text(encoding="utf-8")
-        assert "Not ready yet" in report and "Action plan" in report and "not a certificate" in report and "<script" not in report.lower()
+        assert "Other frameworks" in report and "ISO/IEC 27001:2022" in report and "Not ready yet" in report and "Action plan" in report and "not a certificate" in report and "<script" not in report.lower()
 
         # 5. The example loads from the first screen.
         page.click('.tile[data-id="scope"]')
@@ -125,13 +135,13 @@ with sync_playwright() as pw:
 
         # 7. About and both videos.
         page.click('.tile[data-id="about"]')
-        assert "not connected to the National Cyber Security Centre or IASME" in panel() and page.locator("#panel a[href^='https://www.ncsc.gov.uk']").count() == 2
+        assert "not connected to the National Cyber Security Centre or IASME" in panel() and page.locator("#panel a[href^='https://www.ncsc.gov.uk']").count() == 3 and page.locator("#panel a[href^='https://www.nist.gov']").count() == 1
         assert page.locator("video").count() == 2
         assert page.evaluate("[...document.querySelectorAll('video source')].every(s => s.getAttribute('src').startsWith('media/'))")
 
         # Guided tour runs to the end, and the self-check works by keyboard alone.
         page.click("#btnTour")
-        for _ in range(5):
+        for _ in range(6):
             page.click("#tour button:text-is(\"Next\")")
         assert "Certification Body" in page.locator("#tour").inner_text()
         page.click("#tour button:text-is(\"Close\")")

@@ -1,12 +1,10 @@
-# Version 0.1.1
-The same app as version 0.1.0, published again so that Zenodo records it and gives it a DOI.
-
-Essentials-Sentinel is an unofficial, plain-language self-check for small UK organisations that are preparing for Cyber Essentials.
-- What you have: tick computers, phones, home workers, cloud services and so on. This decides which statements apply.
-- Self-check: up to 24 statements under the five controls, plus two recommended statements about backups.
-- Result: where you stand on each control, with a chart.
-- Action plan: every gap as an action, with the automatic fails first.
-- Quick tools: the 14-day date for a security update, and a password rule check that never asks for a password.
-- A narrated guided tour video and the "What is AI for cybersecurity?" explainer, both with captions.
-Three fixed rules can lower a result but never raise it: an automatic-fail gap, a scope with no user devices, and "Not sure" answers.
-Research prototype, written from the Requirements for IT Infrastructure v3.3 (April 2026). It is not the official question set, its result is not a certificate, and it is not connected to the National Cyber Security Centre or IASME. Answers stay in the browser.
+# Version 0.2.0: other frameworks
+New screen, "Other frameworks". It shows where each of the five Cyber Essentials controls, and backups, sits in seven other frameworks:
+- UK: NCSC 10 Steps to Cyber Security, and the NCSC Cyber Assessment Framework v4.0
+- US: NIST Cybersecurity Framework 2.0
+- Global: CIS Critical Security Controls v8.1, and ISO/IEC 27001:2022 Annex A
+- Australia: Essential Eight
+- EU: NIS2 Directive, Article 21(2)
+If you have answered the self-check, each line also shows how much you have in place. A second table shows what the wider frameworks ask for that Cyber Essentials does not: governance, a full asset list and risk assessment, logging, an incident plan and tested recovery.
+The framework lines are an indicative guide written for this app. They are not an official mapping, and meeting Cyber Essentials does not mean meeting another framework.
+The guided tour video has a new step for this screen.
