@@ -1,0 +1,10 @@
+# First version
+Essentials-Sentinel is an unofficial, plain-language self-check for small UK organisations that are preparing for Cyber Essentials.
+- What you have: tick computers, phones, home workers, cloud services and so on. This decides which statements apply.
+- Self-check: up to 24 statements under the five controls, plus two recommended statements about backups.
+- Result: where you stand on each control, with a chart.
+- Action plan: every gap as an action, with the automatic fails first.
+- Quick tools: the 14-day date for a security update, and a password rule check that never asks for a password.
+- A narrated guided tour video and the "What is AI for cybersecurity?" explainer, both with captions.
+Three fixed rules can lower a result but never raise it: an automatic-fail gap, a scope with no user devices, and "Not sure" answers.
+Research prototype, written from the Requirements for IT Infrastructure v3.3 (April 2026). It is not the official question set, its result is not a certificate, and it is not connected to the National Cyber Security Centre or IASME. Answers stay in the browser.

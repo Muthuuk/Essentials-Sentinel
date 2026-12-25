@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Security policy: this page may contact only the visit counter. Answers have nowhere else to go. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://muthu-ai-apps.goatcounter.com; media-src 'self'; connect-src https://muthu-ai-apps.goatcounter.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Essentials-Sentinel - check the Cyber Essentials basics in plain words before you apply</title>
+<meta name="description" content="A free, unofficial self-check for small organisations in the UK: the five Cyber Essentials controls in plain words, a result, and an action plan. Research prototype; not a certificate.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="consent" id="consent" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+  <div class="card">
+    <h2 id="consentTitle">Before you start</h2>
+    <p><b>Essentials-Sentinel is a research prototype</b> for teaching and evaluation.</p>
+    <ul>
+      <li>It is an unofficial self-check. It is not a Cyber Essentials certificate and not the official question set.</li>
+      <li>It works only from the answers you give. It does not look at any device.</li>
+      <li>Your answers stay in this browser tab. They are not saved or sent anywhere.</li>
+    </ul>
+    <label class="check"><input type="checkbox" id="consentOk"> I understand and want to continue.</label>
+    <div class="row"><button class="btn3d" id="consentGo" type="button" disabled>Continue</button></div>
+  </div>
+</div>
+<header class="top">
+  <div class="brand">
+    <div class="cube-wrap" aria-hidden="true"><div class="cube"><span class="f1">Essentials</span><span class="f2">Firewalls</span><span class="f3">Settings</span><span class="f4">Updates</span><span class="f5">Access</span><span class="f6">Malware</span></div></div>
+    <div><h1>Essentials-Sentinel</h1><p>Check the Cyber Essentials basics in plain words before you apply</p></div>
+  </div>
+  <nav class="top-actions" aria-label="Main actions">
+    <button class="btn3d gold" id="btnTour" type="button" data-count="tour">▶ Guided tour</button>
+    <a class="btn3d light" href="guide.html" data-count="guide">User guide</a>
+    <button class="btn3d light" id="btnReport" type="button" data-count="report-top">Download report</button>
+  </nav>
+</header>
+<div class="banner" role="note"><b>Research prototype.</b> An unofficial self-check from your own answers. Not a Cyber Essentials certificate.</div>
+<!-- Both videos are stored in the app itself, so they play on workplace networks that block video sites. -->
+<details class="tour-video" open>
+  <summary>New here? Watch the guided tour</summary>
+  <video controls preload="none" playsinline poster="media/essentials-sentinel-tour-poster.jpg" aria-label="Essentials-Sentinel guided tour video, with captions">
+    <source src="media/essentials-sentinel-tour.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/essentials-sentinel-tour.mp4">Download it</a> instead.
+  </video>
+</details>
+<details class="tour-video">
+  <summary>What is AI for cybersecurity? Watch the 3-minute explainer</summary>
+  <video controls preload="none" playsinline poster="media/ai-for-cybersecurity-poster.jpg" aria-label="What is AI for cybersecurity? Explainer video, with captions">
+    <source src="media/ai-for-cybersecurity.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="media/ai-for-cybersecurity.mp4">Download it</a> instead.
+  </video>
+  <p class="hint">Facts checked on 23 December 2026. Sources: <a href="https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services" target="_blank" rel="noopener">GOV.UK on the DWP attack</a>, <a href="https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks" target="_blank" rel="noopener">NCSC on AI-assisted attacks</a>, and the IBM Cost of a Data Breach Report 2026.</p>
+</details>
+<main class="layout">
+  <section aria-label="Tools"><div class="tiles" id="tiles"></div><div id="panel"></div></section>
+  <aside class="trace card" aria-label="What the agents did">
+    <h2>What the agents did</h2>
+    <p class="hint">Each step the app's own agents take, newest first.</p>
+    <ul class="trace-list" id="trace"></ul>
+  </aside>
+</main>
+<div class="tour hidden" id="tour" role="dialog" aria-label="Guided tour"></div>
+<footer class="foot">Essentials-Sentinel v0.1.0 · Prof Muthu Ramachandran · Free and open source (MIT licence) · <a href="https://github.com/Muthuuk/Essentials-Sentinel">Code on GitHub</a></footer>
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/page.js"></script>
+<script data-goatcounter="https://muthu-ai-apps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
