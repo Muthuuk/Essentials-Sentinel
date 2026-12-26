@@ -82,6 +82,7 @@ assert.deepStrictEqual(FW, ["steps", "caf", "nist", "cis", "iso", "e8", "nis2"])
 Object.keys(K.CONTROLS).concat("backups").forEach((c) => FW.forEach((f) => assert.ok(typeof K.MAP[c][f] === "string" && K.MAP[c][f].length > 5, c + " " + f)));
 assert.deepStrictEqual(K.BEYOND.map((b) => b.fn), ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"]);
 assert.ok(/^PR\.AA/.test(K.MAP.access.nist) && /^PR\.PS/.test(K.MAP.config.nist) && /PR\.DS-11/.test(K.MAP.backups.nist) && /^8\.7/.test(K.MAP.malware.iso) && /^8\.8/.test(K.MAP.updates.iso) && /^10 /.test(K.MAP.malware.cis));
+assert.ok(/Restrict Microsoft Office macros/.test(K.MAP.config.e8) && /4\.4 and 4\.5/.test(K.MAP.firewalls.cis) && /^\(c\)/.test(K.MAP.backups.nis2) && /\(j\) Multi-factor/.test(K.MAP.access.nis2) && K.MAP.firewalls.e8 === "No direct match");
 const fwNone = A.frameworkAgent(null), fwEx = A.frameworkAgent(ex), fwGood = A.frameworkAgent(A.assess(ALL, Object.assign(every("yes"), { b1: "yes", b2: "yes" })));
 assert.ok(fwNone.length === 6 && fwNone.slice(0, 5).every((x) => x.status === "none") && fwNone[5].status === "gaps");
 assert.ok(fwEx.find((x) => x.id === "updates").status === "full" && fwEx.find((x) => x.id === "access").status === "gaps" && fwEx.find((x) => x.id === "access").yes === 3 && fwEx[5].yes === 1);

@@ -1,10 +1,6 @@
-# Version 0.2.0: other frameworks
-New screen, "Other frameworks". It shows where each of the five Cyber Essentials controls, and backups, sits in seven other frameworks:
-- UK: NCSC 10 Steps to Cyber Security, and the NCSC Cyber Assessment Framework v4.0
-- US: NIST Cybersecurity Framework 2.0
-- Global: CIS Critical Security Controls v8.1, and ISO/IEC 27001:2022 Annex A
-- Australia: Essential Eight
-- EU: NIS2 Directive, Article 21(2)
-If you have answered the self-check, each line also shows how much you have in place. A second table shows what the wider frameworks ask for that Cyber Essentials does not: governance, a full asset list and risk assessment, logging, an incident plan and tested recovery.
-The framework lines are an indicative guide written for this app. They are not an official mapping, and meeting Cyber Essentials does not mean meeting another framework.
-The guided tour video has a new step for this screen.
+# Version 0.2.1: framework lines checked
+The lines on the "Other frameworks" screen were checked against published lists of each framework on 26 December 2026: the CIS Controls v8.1, ISO/IEC 27001:2022 Annex A, the Essential Eight and Article 21(2) of the NIS2 Directive, in addition to the NIST and NCSC headings checked earlier. All the numbers and letters were right. Four lines now use the fuller published wording:
+- Essential Eight: "Restrict Microsoft Office macros"
+- CIS, firewalls: names safeguards 4.4 and 4.5
+- NIS2: "(i) Access control policies" and "(e) Vulnerability handling and disclosure"
+The screen remains an indicative guide and not an official mapping.

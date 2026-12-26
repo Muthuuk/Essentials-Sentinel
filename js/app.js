@@ -132,7 +132,7 @@
     p.append(h("div", { class: "card" }, h("h2", {}, "How Cyber Essentials lines up with other frameworks"),
       h("p", {}, "Cyber Essentials is the UK's starting point. Customers and regulators in other countries often ask about a different framework. The five controls appear in all of them, so the work you do here counts there too."),
       h("div", { class: "tool-grid" }, h("label", { for: "es_framework" }, "Choose a framework", select)), out,
-      h("p", { class: "hint" }, "This is an indicative guide written for this app. It is not an official mapping from any of the bodies named, and meeting Cyber Essentials does not mean you meet the other framework."),
+      h("p", { class: "hint" }, "This is an indicative guide written for this app. It is not an official mapping from any of the bodies named, and meeting Cyber Essentials does not mean you meet the other framework. The names and numbers were checked against published lists of each framework on " + K.FRAMEWORKS_CHECKED + "."),
       r ? null : h("p", { class: "hint" }, "Answer the self-check to see how much of each line you have in place.")));
     draw();
     p.append(h("div", { class: "card" }, h("h2", {}, "What the wider frameworks add"),

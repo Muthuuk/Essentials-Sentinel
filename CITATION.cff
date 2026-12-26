@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using these metadata."
 title: "Essentials-Sentinel: a plain-language Cyber Essentials self-check for small organisations"
-version: 0.2.0
+version: 0.2.1
 date-released: 2026-12-25
 license: MIT
 doi: 10.5281/zenodo.25626257

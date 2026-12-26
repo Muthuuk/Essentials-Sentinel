@@ -103,7 +103,9 @@
   ];
 
   /* ---------- other frameworks ---------- */
-  /* An indicative guide written for this app. It is not an official crosswalk from any of the bodies named. */
+  /* An indicative guide written for this app. It is not an official crosswalk from any of the bodies named.
+   * The names and numbers were checked against published lists of each framework on 26 December 2026. */
+  K.FRAMEWORKS_CHECKED = "26 December 2026";
   K.FRAMEWORKS = {
     steps: { label: "NCSC 10 Steps to Cyber Security", where: "UK", note: "Guidance for medium and large organisations." },
     caf: { label: "NCSC Cyber Assessment Framework v4.0", where: "UK", note: "Used for essential services, government and the NHS." },
@@ -114,10 +116,10 @@
     nis2: { label: "NIS2 Directive, Article 21(2)", where: "EU", note: "Law for essential and important organisations in the EU." },
   };
   K.MAP = {
-    firewalls: { steps: "Architecture and configuration", caf: "B4 System security", nist: "PR.IR Technology infrastructure resilience", cis: "4 Secure configuration; 12 Network infrastructure management", iso: "8.20 Networks security; 8.22 Segregation of networks", e8: "No direct match", nis2: "(g) Basic cyber hygiene" },
-    config: { steps: "Architecture and configuration", caf: "B4.b Secure configuration", nist: "PR.PS Platform security", cis: "4 Secure configuration of assets and software", iso: "8.9 Configuration management", e8: "User application hardening; Restrict Office macros", nis2: "(g) Basic cyber hygiene" },
-    updates: { steps: "Vulnerability management", caf: "B4.d Vulnerability management", nist: "PR.PS Platform security; ID.RA Risk assessment", cis: "7 Continuous vulnerability management; 2 Inventory of software", iso: "8.8 Management of technical vulnerabilities", e8: "Patch applications; Patch operating systems", nis2: "(e) Vulnerability handling" },
-    access: { steps: "Identity and access management", caf: "B2 Identity and access control", nist: "PR.AA Identity management, authentication and access control", cis: "5 Account management; 6 Access control management", iso: "5.15 to 5.18 Access and identity; 8.2 Privileged access; 8.5 Secure authentication", e8: "Multi-factor authentication; Restrict administrative privileges", nis2: "(i) Access control; (j) Multi-factor authentication" },
+    firewalls: { steps: "Architecture and configuration", caf: "B4 System security", nist: "PR.IR Technology infrastructure resilience", cis: "4 Secure configuration (4.4 and 4.5 firewalls); 12 Network infrastructure management", iso: "8.20 Networks security; 8.22 Segregation of networks", e8: "No direct match", nis2: "(g) Basic cyber hygiene" },
+    config: { steps: "Architecture and configuration", caf: "B4.b Secure configuration", nist: "PR.PS Platform security", cis: "4 Secure configuration of assets and software", iso: "8.9 Configuration management", e8: "User application hardening; Restrict Microsoft Office macros", nis2: "(g) Basic cyber hygiene" },
+    updates: { steps: "Vulnerability management", caf: "B4.d Vulnerability management", nist: "PR.PS Platform security; ID.RA Risk assessment", cis: "7 Continuous vulnerability management; 2 Inventory of software", iso: "8.8 Management of technical vulnerabilities", e8: "Patch applications; Patch operating systems", nis2: "(e) Vulnerability handling and disclosure" },
+    access: { steps: "Identity and access management", caf: "B2 Identity and access control", nist: "PR.AA Identity management, authentication and access control", cis: "5 Account management; 6 Access control management", iso: "5.15 to 5.18 Access and identity; 8.2 Privileged access; 8.5 Secure authentication", e8: "Multi-factor authentication; Restrict administrative privileges", nis2: "(i) Access control policies; (j) Multi-factor authentication" },
     malware: { steps: "Architecture and configuration", caf: "B4 System security", nist: "PR.PS Platform security; DE.CM Continuous monitoring", cis: "10 Malware defences", iso: "8.7 Protection against malware", e8: "Application control", nis2: "(g) Basic cyber hygiene" },
     backups: { steps: "Data security", caf: "B5 Resilient networks and systems", nist: "PR.DS Data security (PR.DS-11 backups)", cis: "11 Data recovery", iso: "8.13 Information backup", e8: "Regular backups", nis2: "(c) Backup management" },
   };
